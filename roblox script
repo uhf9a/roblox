@@ -1,0 +1,28 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local root = char:WaitForChild("HumanoidRootPart")
+
+local enabled = false
+
+UIS.InputBegan:Connect(function(input, gp)
+	if gp then return end
+	if input.KeyCode == Enum.KeyCode.Z then
+		enabled = not enabled
+	end
+end)
+
+RunService.RenderStepped:Connect(function()
+	if enabled then
+		local jitter = Vector3.new(
+			math.random(-3,3) / 15,
+			0,
+			math.random(-3,3) / 15
+		)
+
+		root.CFrame = root.CFrame * CFrame.new(jitter)
+	end
+end)
